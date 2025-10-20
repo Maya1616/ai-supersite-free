@@ -1,4 +1,16 @@
-# app.py
+# ai_supersite_single_file.py
+import subprocess
+import sys
+
+# ===== Auto-install dependencies if missing =====
+deps = ["fastapi", "uvicorn", "sentence-transformers", "faiss-cpu", "joblib", "numpy"]
+for d in deps:
+    try:
+        __import__(d if d != "faiss-cpu" else "faiss")
+    except ImportError:
+        subprocess.check_call([sys.executable, "-m", "pip", "install", d])
+
+# ===== All code starts here =====
 from fastapi import FastAPI, Request, Form
 from fastapi.responses import HTMLResponse
 import uvicorn
